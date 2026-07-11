@@ -20,29 +20,22 @@ The application uses the `python-binance` library and provides a clean structure
 
 ## Project Structure
 
-
+```text
 trading_bot/
 │
 ├── bot/
-│ ├── _init_.py
-│ ├── client.py # Binance API client wrapper
-│ ├── orders.py # Order placement logic
-│ ├── validators.py # Input validation
-│ └── logging_config.py # Logging configuration
+│   ├── __init__.py
+│   ├── client.py              # Binance API client wrapper
+│   ├── orders.py              # Order placement logic
+│   ├── validators.py          # Input validation
+│   └── logging_config.py      # Logging configuration
 │
 ├── logs/
-│ └── trading_bot.log
+│   └── trading_bot.log
 │
-├── cli.py # Command Line Interface entry point
+├── cli.py                     # Command Line Interface entry point
 ├── requirements.txt
 ├── README.md
 ├── .env.example
 └── .gitignore
-
-
-## Installation
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/harshitharam-byte/trading_bot.git
+```
