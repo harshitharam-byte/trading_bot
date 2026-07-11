@@ -1,6 +1,7 @@
 import argparse
 
 from bot.orders import OrderManager
+from bot.logging_config import setup_logger
 from bot.validators import (
     validate_symbol,
     validate_side,
@@ -11,6 +12,9 @@ from bot.validators import (
 
 
 def main():
+    logger = setup_logger()
+    logger.info("Trading bot started")
+
     parser = argparse.ArgumentParser(
         description="Binance Futures Testnet Trading Bot"
     )
@@ -55,6 +59,10 @@ def main():
 
         manager = OrderManager()
 
+        logger.info(
+            f"Placing {order_type} order: {side} {quantity} {symbol}"
+        )
+
         if order_type == "MARKET":
             response = manager.place_market_order(
                 symbol,
@@ -78,7 +86,13 @@ def main():
 
         print("\n✅ Order placed successfully.")
 
+        logger.info(
+            f"Order successful. Order ID: {response.get('orderId')}"
+        )
+
     except Exception as e:
+        logger.error(f"Order failed: {e}")
+
         print("\n❌ Failed to place order.")
         print(e)
 
