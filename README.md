@@ -2,81 +2,47 @@
 
 ## Overview
 
-This project is a Python CLI application that places BUY and SELL MARKET and LIMIT orders on the Binance USDT-M Futures Testnet.
+This project is a Python CLI-based trading bot that places BUY and SELL MARKET and LIMIT orders on the Binance USDT-M Futures Testnet.
+
+The application uses the `python-binance` library and provides a clean structure with separate API, order management, validation, and CLI layers.
 
 ## Features
 
 - Place MARKET orders
 - Place LIMIT orders
-- Supports BUY and SELL
+- Supports BUY and SELL sides
+- Command Line Interface using argparse
 - Input validation
-- Logging to a log file
-- Exception handling
-- Command Line Interface (CLI)
+- Binance Futures Testnet API integration
+- Structured code organization
+- Logging of API requests, responses, and errors
+- Exception handling for invalid input, API failures, and network issues
 
 ## Project Structure
 
-```
+
 trading_bot/
 │
 ├── bot/
-│   ├── __init__.py
-│   ├── client.py
-│   ├── orders.py
-│   ├── validators.py
-│   └── logging_config.py
+│ ├── _init_.py
+│ ├── client.py # Binance API client wrapper
+│ ├── orders.py # Order placement logic
+│ ├── validators.py # Input validation
+│ └── logging_config.py # Logging configuration
 │
 ├── logs/
-│   └── trading_bot.log
+│ └── trading_bot.log
 │
-├── cli.py
+├── cli.py # Command Line Interface entry point
 ├── requirements.txt
 ├── README.md
 ├── .env.example
 └── .gitignore
-```
+
 
 ## Installation
 
-1. Clone the repository.
-
-2. Install dependencies:
+### 1. Clone the repository
 
 ```bash
-pip install -r requirements.txt
-```
-
-3. Create a `.env` file:
-
-```env
-API_KEY=your_api_key
-API_SECRET=your_api_secret
-```
-
-## Usage
-
-### Place a MARKET Order
-
-```bash
-python cli.py --symbol BTCUSDT --side BUY --type MARKET --quantity 0.001
-```
-
-### Place a LIMIT Order
-
-```bash
-python cli.py --symbol BTCUSDT --side SELL --type LIMIT --quantity 0.001 --price 100000
-```
-
-## Assumptions
-
-- Binance USDT-M Futures Testnet is used.
-- API credentials are stored in a `.env` file.
-- Python 3.10 or later is recommended.
-
-## Logging
-
-All API requests, responses, and errors are stored in:
-
-```
-logs/trading_bot.log
-```
+git clone https://github.com/harshitharam-byte/trading_bot.git
